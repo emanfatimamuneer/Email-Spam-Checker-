@@ -208,7 +208,6 @@
     max-width: var(--container-max);
 }
 
-
 /*SHADOW */
 
 .shadow-soft {
@@ -234,7 +233,6 @@
 .no-shadows {
     box-shadow: none;
 }
-
 
 
 
