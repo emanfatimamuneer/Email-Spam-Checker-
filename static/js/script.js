@@ -96,9 +96,7 @@ tailwind.config = {
     
 
 
-        // ---- Spam detection logic -----------------------------------------
-        // These must be defined BEFORE anything that uses them (avoids the
-        // "Cannot access 'GOOD_COLOR' before initialization" error).
+       
 
         const SPAM_WORDS = ['free', 'win', 'winner', 'prize', 'claim', 'congratulations',
             'urgent', 'limited', 'offer', 'guarantee', 'cash', 'click', 'click here',

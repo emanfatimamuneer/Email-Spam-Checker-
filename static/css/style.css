@@ -1,8 +1,4 @@
-/* =========================================
-   MAILSHIELD AI - STITCH DESIGN SYSTEM
-   ========================================= */
 
-/* ---------- Material Symbols ---------- */
 
 .material-symbols-outlined {
     font-variation-settings:
@@ -11,12 +7,7 @@
         'GRAD' 0,
         'opsz' 24;
 }
-
-
-/* =========================================
-   DESIGN TOKENS
-   ========================================= */
-
+/*DESIGN TOKENS*/
 :root {
     --background: #f8fafc;
     --surface: #ffffff;
@@ -39,9 +30,7 @@
 }
 
 
-/* =========================================
-   BACKGROUND COLORS
-   ========================================= */
+/*BACKGROUND COLORS*/
 
 .bg-background {
     background-color: var(--background);
@@ -66,12 +55,7 @@
 .bg-on-secondary-fixed {
     background-color: #1A2B3C;
 }
-
-
-/* =========================================
-   TEXT COLORS
-   ========================================= */
-
+/*TEXT COLORS */
 .text-on-surface {
     color: var(--on-surface);
 }
@@ -97,10 +81,7 @@
 }
 
 
-/* =========================================
-   TYPOGRAPHY
-   ========================================= */
-
+/*TYPOGRAPHY*/
 .font-body-md,
 .font-body-lg,
 .font-label-md,
@@ -135,9 +116,7 @@
 }
 
 
-/* =========================================
-   CUSTOM TEXT SIZES
-   ========================================= */
+/*CUSTOM TEXT SIZES */
 
 .text-body-md {
     font-size: 1rem;
@@ -170,9 +149,7 @@
 }
 
 
-/* =========================================
-   CUSTOM SPACING
-   ========================================= */
+/*CUSTOM SPACING */
 
 .px-md {
     padding-left: 1rem;
@@ -225,18 +202,14 @@
 }
 
 
-/* =========================================
-   CONTAINER
-   ========================================= */
+/* CONTAINER*/
 
 .max-w-container-max {
     max-width: var(--container-max);
 }
 
 
-/* =========================================
-   SHADOW
-   ========================================= */
+/*SHADOW */
 
 .shadow-soft {
     box-shadow:
@@ -245,18 +218,14 @@
 }
 
 
-/* =========================================
-   FULL WIDTH
-   ========================================= */
+/*FULL WIDTH*/
 
 .full-width {
     width: 100%;
 }
 
 
-/* =========================================
-   FLAT / NO SHADOWS
-   ========================================= */
+/* FLAT / NO SHADOWS */
 
 .flat {
     box-shadow: none;
@@ -267,9 +236,7 @@
 }
 
 
-/* =========================================
-   RESPONSIVE TYPOGRAPHY
-   ========================================= */
+
 
 @media (max-width: 768px) {
 
