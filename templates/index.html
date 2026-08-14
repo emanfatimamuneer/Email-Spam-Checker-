@@ -1,0 +1,136 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title> Email Spam Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="{{ url_for('static', filename='js/three.min.js') }}"></script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen">
+
+<!-- Hero Section -->
+<section class="dark:bg-on-secondary-fixed text-on-secondary-fixed dark:text-secondary-fixed py-xl relative overflow-hidden bg-[#1A2B3C]">
+<div class="max-w-container-max mx-auto px-md grid grid-cols-1 lg:grid-cols-[55%_45%] gap-lg items-center relative z-10">
+<div class="flex flex-col gap-md">
+<h1 class="font-display-lg text-display-lg text-on-secondary-fixed dark:text-secondary-fixed text-white">Email Spam Checker</h1>
+<p class="font-body-lg text-body-lg max-w-lg text-white">See whether your message looks safe or suspicious.”</p>
+</div>
+<div class="relative h-[400px] lg:h-[500px] w-full flex items-center justify-center">
+<div class="absolute inset-0 w-full h-full" id="threejs-container">
+<!-- STITCH_THREEJS_START:ANIMATION_10 class="absolute inset-0 w-full h-full bg-transparent" -->
+<div class="absolute inset-0 w-full h-full bg-transparent" style="display:block;">
+<div id="threejs-container-ANIMATION_10" style="width:100%;height:100%"></div>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_10 -->
+</div>
+</div>
+</div>
+</section>
+<!-- Main Section -->
+<main class="flex-grow bg-surface py-xl">
+<div class="max-w-container-max mx-auto px-md flex flex-col gap-lg">
+<div class="text-center flex flex-col gap-sm items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">Check your message</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Paste your email and check whether its spam or not&nbsp;</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Left Card: Input -->
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-[24px] p-md shadow-soft flex flex-col gap-md">
+<div class="flex flex-col gap-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_document</span>
+                            Your message
+                        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Paste your text below</p>
+</div>
+<textarea class="w-full flex-grow min-h-[300px] p-sm rounded-lg border border-surface-container-highest focus:border-[#007AFF] focus:ring-2 focus:ring-[#007AFF]/20 resize-y font-body-md text-on-surface bg-surface-container-lowest" id="email-input" placeholder="Paste your email or message here..."></textarea>
+<button class="w-full bg-[#007AFF] text-white font-label-md text-label-md py-sm rounded-[12px] hover:bg-blue-600 transition-all shadow-soft flex justify-center items-center gap-2" onclick="checkSpam()">
+                        Check Message
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<!-- Right Card: Results -->
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-[24px] p-md shadow-soft flex flex-col gap-md border-t-2 border-t-[#FF8C61]" id="results-card">
+<div class="flex flex-col gap-xs border-b border-surface-container-highest pb-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">Result:</h3>
+</div>
+<!-- Empty State -->
+<div class="flex-grow flex flex-col items-center justify-center text-center gap-sm p-lg text-on-surface-variant" id="results-empty">
+<span class="material-symbols-outlined text-4xl text-outline-variant mb-2" style="font-size: 48px;">search_check</span>
+<h4 class="font-label-md text-label-md text-on-surface">Your result will appear here</h4>
+<p class="font-body-md text-body-md">Submit a message to see whether it appears safe or suspicious based on our AI models.</p>
+</div>
+<!-- Populated State (Hidden Initially) -->
+<div class="hidden flex-col gap-md h-full" id="results-populated">
+<div class="flex items-center gap-2 pb-1">
+<span class="material-symbols-outlined text-3xl" id="result-icon" style="color:#34C759;">verified_user</span>
+<h4 class="font-headline-md text-headline-md" id="result-label" style="color:#34C759;">Not Spam</h4>
+</div>
+<div class="flex items-center justify-between p-sm bg-surface-container rounded-lg border border-surface-container-highest">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-[#34C759]" id="overall-status-dot"></span>
+<span class="font-label-md text-label-md text-on-surface">Spam Score</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-[#34C759]" id="spam-score-text">0.4 / 10</div>
+</div>
+<div class="flex flex-col gap-sm mt-4">
+<h4 class="font-label-md text-label-md text-on-surface">Key Indicators</h4>
+<!-- Indicator 1 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant text-sm">
+<span class="">Spam Trigger Words</span>
+<span id="label-words">Low</span>
+</div>
+<div class="w-full h-2 bg-[#1A2B3C] rounded-full overflow-hidden">
+<div class="h-full bg-[#34C759] w-[15%] transition-all duration-1000 ease-out" id="bar-words"></div>
+</div>
+</div>
+<!-- Indicator 2 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant text-sm">
+<span class="">Formatting Suspicion</span>
+<span id="label-format">Moderate</span>
+</div>
+<div class="w-full h-2 bg-[#1A2B3C] rounded-full overflow-hidden">
+<div class="h-full bg-[#FF8C61] w-[45%] transition-all duration-1000 ease-out" id="bar-format"></div>
+</div>
+</div>
+<!-- Indicator 3 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant text-sm">
+<span class="">Link Analysis</span>
+<span id="label-links">Safe</span>
+</div>
+<div class="w-full h-2 bg-[#1A2B3C] rounded-full overflow-hidden">
+<div class="h-full bg-[#34C759] w-[5%] transition-all duration-1000 ease-out" id="bar-links"></div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-sm border-t border-surface-container-highest">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="font-body-md text-body-md full-width flat bg-[#1A2B3C] text-white">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full p-sm max-w-container-max mx-auto gap-md">
+        
+        <div class="text-headline-sm font-headline-sm font-bold flex items-center gap-2">
+        </div>
+
+        <div class="flex flex-wrap gap-md justify-center md:justify-end">
+        </div>
+
+        <div class="text-sm mt-sm md:mt-0 w-full text-center md:text-center text-white">
+            Spam Detection by emayam
+        </div>
+
+    </div>
+</footer>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>
