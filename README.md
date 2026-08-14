@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="preview.jpg" alt="Email Spam Checker preview" width="600">
+  <img src="preview.jpg" alt="Email Spam Checker preview" width="800">
 </p>
 <p align="center">
   <img src="preview-1.jpg" alt="Email Spam Checker Result" width="800">
