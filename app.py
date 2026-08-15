@@ -6,7 +6,7 @@ import re
 from flask import Flask, jsonify, render_template, request
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
-
+nltk.download("stopwords", quiet=True)
 app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
