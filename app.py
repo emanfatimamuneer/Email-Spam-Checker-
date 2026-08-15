@@ -4,6 +4,7 @@ import pickle
 import re
 
 from flask import Flask, jsonify, render_template, request
+import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 nltk.download("stopwords", quiet=True)
