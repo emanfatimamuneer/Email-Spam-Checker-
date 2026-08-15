@@ -2,10 +2,11 @@
 import os
 import pickle
 import re
-
+import nltk
 from flask import Flask, jsonify, render_template, request
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
+
 nltk.download("stopwords", quiet=True)
 app = Flask(__name__)
 
