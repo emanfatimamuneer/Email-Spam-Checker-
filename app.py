@@ -4,6 +4,7 @@ import pickle
 import re
 import nltk
 from flask import Flask, jsonify, render_template, request
+import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
 
